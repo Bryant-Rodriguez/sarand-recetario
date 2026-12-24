@@ -78,12 +78,27 @@
       next.textContent = current === steps.length - 1 ? 'Terminar ✓' : 'Siguiente →';
       steps.forEach((step, index) => index === current ? step.setAttribute('aria-current', 'step') : step.removeAttribute('aria-current'));
     };
-    start.addEventListener('click', () => { current = 0; render(); mode.hidden = false; mode.scrollIntoView({ behavior: 'smooth', block: 'center' }); next.focus(); });
+    const leaveCookingMode = () => {
+      mode.hidden = true;
+      document.querySelector('.recipe-steps').hidden = false;
+      start.hidden = false;
+      steps.forEach((step) => step.removeAttribute('aria-current'));
+      start.focus();
+    };
+    start.addEventListener('click', () => {
+      current = 0;
+      render();
+      document.querySelector('.recipe-steps').hidden = true;
+      start.hidden = true;
+      mode.hidden = false;
+      mode.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      next.focus();
+    });
     previous.addEventListener('click', () => { if (current > 0) { current -= 1; render(); next.focus(); } });
     next.addEventListener('click', () => {
       if (current < steps.length - 1) { current += 1; render(); next.focus(); }
-      else { mode.hidden = true; steps.forEach((step) => step.removeAttribute('aria-current')); start.focus(); }
+      else leaveCookingMode();
     });
-    mode.querySelector('[data-cooking-exit]').addEventListener('click', () => { mode.hidden = true; steps.forEach((step) => step.removeAttribute('aria-current')); start.focus(); });
+    mode.querySelector('[data-cooking-exit]').addEventListener('click', leaveCookingMode);
   }
 })();
