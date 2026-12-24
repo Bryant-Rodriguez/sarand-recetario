@@ -1,105 +1,141 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Sarand: un recetario para compartir recetas japonesas y otros sabores, cocinar juntos y crear recuerdos.">
-
-    <title>Sarand | Recetario</title>
-    <link rel="stylesheet" href="css/estilos.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Un recetario para cocinar juntos, descubrir sabores japoneses y guardar recuerdos alrededor de la mesa.">
+  <meta name="theme-color" content="#f8f1e7">
+  <title>Sarand | Recetas para compartir</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/principal.js" defer></script>
 </head>
-
 <body>
-    <header>
-        <h1>Sarand</h1>
-        <p>Un viaje de sabores para dos.</p>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Sarand, volver al inicio">
+      <span class="brand-name">sarand<span aria-hidden="true">.</span></span>
+      <span class="brand-note">un recetario para compartir</span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <a href="#dedicatoria">La dedicatoria</a>
+      <a href="#recetas">Las recetas</a>
+      <a href="#cierre">Con cariño</a>
+    </nav>
+  </header>
 
-        <nav>
-            <a href="#inicio">Inicio</a>
-            <a href="#dedicatoria">Dedicatoria</a>
-            <a href="#recetas">Recetas</a>
-        </nav>
-    </header>
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true">✳</span> UN REGALO HECHO CON CARIÑO</p>
+        <p class="hero-kicker">DE NUESTRA COCINA, PARA LA SUYA</p>
+        <h1 id="hero-title">Sarand<span>Un viaje de sabores<br>para compartir.</span></h1>
+        <p class="hero-description">Hay platos que alimentan. Y hay otros que se quedan en la memoria porque los preparamos juntos.</p>
+        <p class="hero-description secondary">Este pequeño recetario reúne ideas para descubrir sabores, cocinar sin prisa y hacer de cada comida un buen recuerdo.</p>
+        <a class="button" href="#recetas">Abrir el recetario <span aria-hidden="true">↗</span></a>
+        <p class="signature">Un poquito de Japón. Mucho cariño. ♡</p>
+      </div>
+      <figure class="hero-art">
+        <img src="imagenes/portada-sarand.jpeg" alt="Ilustración de una pareja compartiendo una comida japonesa, portada original de Sarand" width="1218" height="943">
+        <figcaption>UNA INVITACIÓN A SENTARSE JUNTOS — SARAND</figcaption>
+      </figure>
+    </section>
 
-    <main>
-        <section id="inicio">
-            <h2>Bienvenidos a nuestro recetario hecho con amor</h2>
-            <p class="introduccion">
-                Un espacio para descubrir recetas japonesas
-                y otros sabores que queremos compartir.
-            </p>
-            <a class="boton" href="#recetas">Explorar</a>
-        </section>
+    <div class="ribbon" aria-label="Cocinar, compartir, descubrir, juntos">
+      <span>COCINAR</span><b aria-hidden="true">✳</b><span>COMPARTIR</span><b aria-hidden="true">✳</b><span>DESCUBRIR</span><b aria-hidden="true">✳</b><span>JUNTOS</span>
+    </div>
 
-        <section id="dedicatoria">
-            <h2>Para compartir contigo</h2>
-            <p>
-                Este recetario es una invitacion a probar nuevos sabores,
-                cocinar juntos y guardar recuerdos en cada receta.
-            </p>
-        </section>
+    <section class="dedication section-wrap" id="dedicatoria" aria-labelledby="dedication-title">
+      <div class="dedication-mark" aria-hidden="true">♡</div>
+      <p class="eyebrow">UNA PÁGINA PARA USTEDES</p>
+      <h2 id="dedication-title">Para compartir<br>en buena compañía.</h2>
+      <p class="dedication-copy">Ojalá estas páginas les regalen una excusa para cocinar juntos, probar algo nuevo y quedarse un ratito más en la mesa. Que cada receta venga con risas, anécdotas y ganas de repetir.</p>
+      <p class="signature">Con mucho cariño, siempre. ♡</p>
+    </section>
 
-        <section id="recetas">
-            <h2>Nuestras Recetas</h2>
-            <p>Aquí guardaremos nuestras recetas favoritas.</p>
+    <section class="recipes section-wrap" id="recetas" aria-labelledby="recipes-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / EL RECETARIO</p>
+          <h2 id="recipes-title">¿Qué cocinamos hoy?</h2>
+        </div>
+        <p>Unas ideas de inspiración japonesa<br>y algo dulce para compartir.</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="Filtrar recetas por categoría">
+        <button type="button" data-filter="all" aria-pressed="true">Todas</button>
+        <button type="button" data-filter="japonesa" aria-pressed="false">Cocina japonesa</button>
+        <button type="button" data-filter="dulce" aria-pressed="false">Algo dulce</button>
+      </div>
 
-            <div class="lista-recetas">
+      <div class="recipe-grid">
+        <article class="recipe-card" data-category="japonesa">
+          <div class="recipe-image onigiri-image">
+            <img src="imagenes/onigiri.jpg" alt="Onigiri de arroz con una tira de alga nori" width="1920" height="1536" loading="lazy">
+            <span class="image-label">HECHO A MANO</span>
+          </div>
+          <div class="recipe-content">
+            <p class="eyebrow">JAPÓN / UN CLÁSICO PARA COMPARTIR</p>
+            <h3>Onigiri de salmón</h3>
+            <p class="recipe-intro">Pequeños triángulos de arroz, suaves por fuera y con un relleno sabroso en el centro.</p>
+            <div class="recipe-meta"><span>4 unidades</span><span>35 minutos</span></div>
+            <details class="recipe-details">
+              <summary>Ver ingredientes y preparación</summary>
+              <div class="recipe-columns">
+                <div><h4>Ingredientes</h4><ul><li>300 g de arroz japonés cocido</li><li>100 g de salmón cocido y desmenuzado</li><li>½ cucharadita de sal</li><li>1 hoja de alga nori, cortada en tiras</li><li>Agua para humedecer las manos</li></ul></div>
+                <div><h4>Preparación</h4><ol><li>Deja que el arroz se entibie. Mezcla el salmón con una pizca de sal.</li><li>Humedece tus manos y frota un poco de sal en las palmas.</li><li>Toma arroz, haz un hueco en el centro y agrega un poco de salmón.</li><li>Cubre el relleno y forma un triángulo con cuidado, sin apretar demasiado.</li><li>Coloca una tira de nori en la base y disfruta recién hecho.</li></ol></div>
+              </div>
+            </details>
+          </div>
+        </article>
 
-                <article>
-                    <img class="foto-receta" src="imagenes/onigiri.jpg"
-                        alt="Onigiris de arroz con una tira de alga nori">
-                    <p class="categoria">Cocina japonesa</p>
-                    <h3>Onigiri sencillo</h3>
-                    <p>Bolitas de arroz de inspiración japonesa.</p>
-                    <p class="nota-receta">
-                        Receta de práctica: las cantidades, porciones y tiempos
-                        están pendientes de completar.
-                    </p>
-                    <div class="datos-receta">
-                        <span>Porciones: por definir</span>
-                        <span>Tiempo: por definir</span>
-                    </div>
+        <article class="recipe-card" data-category="japonesa">
+          <div class="recipe-art yakisoba-art" aria-hidden="true"><span>🥢</span><small>ALGO CALENTITO</small></div>
+          <div class="recipe-content">
+            <p class="eyebrow">JAPÓN / PARA UNA NOCHE TRANQUILA</p>
+            <h3>Yakisoba de verduras</h3>
+            <p class="recipe-intro">Fideos salteados con verduras crujientes y una salsa sencilla, ideal para preparar entre dos.</p>
+            <div class="recipe-meta"><span>2 porciones</span><span>25 minutos</span></div>
+            <details class="recipe-details">
+              <summary>Ver ingredientes y preparación</summary>
+              <div class="recipe-columns">
+                <div><h4>Ingredientes</h4><ul><li>200 g de fideos para yakisoba o trigo</li><li>1 zanahoria en tiras finas</li><li>½ cebolla en plumas</li><li>1 taza de col en tiras</li><li>2 cucharadas de salsa de soya</li><li>1 cucharada de salsa inglesa y 1 cucharadita de azúcar</li><li>1 cucharada de aceite</li></ul></div>
+                <div><h4>Preparación</h4><ol><li>Cocina los fideos según el paquete, escúrrelos y resérvalos.</li><li>Mezcla la soya, la salsa inglesa y el azúcar en un recipiente pequeño.</li><li>Calienta el aceite y saltea la cebolla y la zanahoria durante 3 minutos.</li><li>Agrega la col y cocina 2 minutos más, manteniendo algo de textura.</li><li>Incorpora los fideos y la salsa. Saltea todo durante 2 o 3 minutos y sirve caliente.</li></ol></div>
+              </div>
+            </details>
+          </div>
+        </article>
 
-                    <div class="detalle-receta">
-                        <div>
-                            <h4>Ingredientes</h4>
-                            <ul>
-                                <li>Arroz japonés cocido</li>
-                                <li>Una pizca de sal</li>
-                                <li>Alga nori</li>
-                            </ul>
-                        </div>
+        <article class="recipe-card" data-category="dulce">
+          <div class="recipe-art dorayaki-art" aria-hidden="true"><span>🥞</span><small>UN ANTOJO PARA DOS</small></div>
+          <div class="recipe-content">
+            <p class="eyebrow">ALGO DULCE / TARDE DE CAFÉ</p>
+            <h3>Dorayaki casero</h3>
+            <p class="recipe-intro">Dos tortitas esponjosas abrazan un relleno dulce. Una pausa sencilla para cerrar la comida.</p>
+            <div class="recipe-meta"><span>6 unidades</span><span>30 minutos</span></div>
+            <details class="recipe-details">
+              <summary>Ver ingredientes y preparación</summary>
+              <div class="recipe-columns">
+                <div><h4>Ingredientes</h4><ul><li>2 huevos</li><li>60 g de azúcar</li><li>1 cucharada de miel</li><li>100 g de harina de trigo</li><li>½ cucharadita de polvo de hornear</li><li>2 cucharadas de agua</li><li>120 g de pasta dulce de frijol rojo o crema de chocolate</li></ul></div>
+                <div><h4>Preparación</h4><ol><li>Bate los huevos con el azúcar y la miel hasta integrar.</li><li>Incorpora la harina y el polvo de hornear tamizados. Añade el agua y mezcla.</li><li>Deja reposar la mezcla 10 minutos.</li><li>En una sartén antiadherente a fuego bajo, vierte porciones pequeñas. Cocina hasta que salgan burbujas; voltea y cocina un minuto más.</li><li>Unta el relleno en una tortita y tapa con otra. Sirve tibio.</li></ol></div>
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+      <p class="filter-status" role="status" aria-live="polite">Mostrando 3 recetas.</p>
+    </section>
 
-                        <div>
-                            <h4>Preparación</h4>
-                            <ol>
-                                <li>Deja que el arroz se enfríe hasta poder manipularlo.</li>
-                                <li>Humedece tus manos y añade un poco de sal.</li>
-                                <li>Forma un triángulo con una porción de arroz.</li>
-                                <li>Coloca una tira de alga nori en la base.</li>
-                            </ol>
-                        </div>
-                    </div>
-                </article>
-                <article>
-                    <p class="categoria">Otros sabores</p>
-                    <h3>La proxima receta</h3>
-                    <p>
-                        Aquí agregaremos otro de nuestros platos favoritos.
-                    </p>
-                </article>
-            </div>
-        </section>
-    </main>
+    <section class="closing section-wrap" id="cierre" aria-labelledby="closing-title">
+      <p class="eyebrow">02 / LO MEJOR PASA ALREDEDOR DE LA MESA</p>
+      <h2 id="closing-title">Las recetas se comparten.<br>Los recuerdos también.</h2>
+      <p>Que esta sea la primera de muchas páginas llenas de platos favoritos, sobremesas largas y momentos bonitos.</p>
+      <a class="text-link" href="#inicio">Volver al inicio ↑</a>
+    </section>
+  </main>
 
-    <footer>
-        <p>Sarand - Un viaje de sabores para dos.</p>
-        <p>Hecho con cariño para compartir nuestras recetas.</p>
-
-        <a href="#inicio">Volver al inicio</a>
-    </footer>
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#inicio">sarand<span aria-hidden="true">.</span></a>
+    <p>Un viaje de sabores para compartir.</p>
+    <p>Hecho con cariño ♡</p>
+  </footer>
 </body>
-
 </html>

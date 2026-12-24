@@ -1,18 +1,20 @@
 # Sarand
 
-Un recetario personal inspirado en la cocina japonesa,
-con espacio para otros sabores.
+Un recetario para cocinar juntos, descubrir sabores y guardar recuerdos alrededor de la mesa. Es un regalo hecho con cariño y una invitación a compartir nuevas recetas.
+
+## Contenido
+
+- Portada ilustrada y dedicatoria.
+- Tres recetas con porciones, tiempo, ingredientes y preparación.
+- Filtros para ver recetas japonesas o algo dulce.
+- Diseño adaptable para escritorio, tableta y celular.
 
 ## Tecnologías
 
-- HTML para organizar el contenido.
-- CSS para diseñar la página y adaptarla a pantallas pequeñas.
+- HTML semántico.
+- CSS adaptable, sin dependencias de diseño.
+- JavaScript para filtrar recetas.
 
-## Cómo ver la página
+## Ver el sitio
 
-Abrir el archivo index.html en un navegador.
-
-## Estado
-
-Proyecto en aprendizaje.
-Las recetas de ejemplo están pendientes de completar.
+Abre `index.html` en un navegador o inicia Live Server desde Visual Studio Code. Para publicar en GitHub Pages, usa la carpeta raíz del repositorio.
