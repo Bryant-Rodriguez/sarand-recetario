@@ -1,12 +1,12 @@
 :root {
   color-scheme: light;
-  --paper: #f8f1e7;
-  --paper-deep: #eee2d0;
-  --ink: #283044;
-  --muted: #6f6a64;
-  --red: #bb3529;
-  --line: #d8c9b2;
-  --white: #fffdf8;
+  --paper: #faf1e4;
+  --paper-deep: #f0e5d4;
+  --ink: #202a43;
+  --muted: #71685d;
+  --red: #cb3021;
+  --line: #cdbda3;
+  --white: #fffaf3;
   --serif: Georgia, "Times New Roman", serif;
   --sans: "Segoe UI", Arial, sans-serif;
 }
@@ -241,3 +241,4 @@ h3 { margin: .45rem 0 .5rem; font: 500 1.55rem/1.2 var(--serif); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
