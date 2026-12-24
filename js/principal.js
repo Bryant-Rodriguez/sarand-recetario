@@ -74,7 +74,7 @@
       count.textContent = `Paso ${current + 1} de ${steps.length}`;
       progress.max = steps.length;
       progress.value = current + 1;
-      previous.disabled = current === 0;
+      previous.hidden = current === 0;
       next.textContent = current === steps.length - 1 ? 'Terminar ✓' : 'Siguiente →';
       steps.forEach((step, index) => index === current ? step.setAttribute('aria-current', 'step') : step.removeAttribute('aria-current'));
     };
