@@ -1,20 +1,18 @@
 # Sarand
 
-Un recetario para cocinar juntos, descubrir sabores y guardar recuerdos alrededor de la mesa. Es un regalo hecho con cariño y una invitación a compartir nuevas recetas.
+Recetario digital para cocinar juntos y compartir alrededor de la mesa.
 
-## Contenido
+## Páginas
 
-- Portada ilustrada y dedicatoria.
-- Tres recetas con porciones, tiempo, ingredientes y preparación.
-- Filtros para ver recetas japonesas o algo dulce.
-- Diseño adaptable para escritorio, tableta y celular.
+- `index.html`: portada y acceso a las secciones.
+- `recetas.html`: catálogo con búsqueda por nombre o ingrediente y filtros por categoría.
+- `dedicatoria.html`: mensaje del regalo.
+- `onigiri.html`, `yakisoba.html`, `dorayaki.html`: páginas independientes con ingredientes y preparación.
+
+Cada receta incluye un modo de cocina que muestra un paso a la vez. Las imágenes se pueden ampliar. El diseño se adapta a escritorio, tableta y celular, y respeta la preferencia de movimiento reducido del sistema.
 
 ## Tecnologías
 
-- HTML semántico.
-- CSS adaptable, sin dependencias de diseño.
-- JavaScript para filtrar recetas.
-
-## Ver el sitio
-
-Abre `index.html` en un navegador o inicia Live Server desde Visual Studio Code. Para publicar en GitHub Pages, usa la carpeta raíz del repositorio.
+- HTML semántico, CSS adaptable y JavaScript sin dependencias externas.
+- No requiere instalación: abre `index.html` o usa Live Server en Visual Studio Code.
+- GitHub Pages puede publicar la carpeta raíz del repositorio.

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explora recetas japonesas y algo dulce en el recetario Sarand.">
+  <meta name="theme-color" content="#faf1e4">
+  <title>Recetas | Sarand</title>
+  <link rel="stylesheet" href="css/estilos.css?v=multi-20261224b">
+  <script src="js/principal.js?v=multi-20261224b" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Sarand, inicio"><span class="brand-name">sarand<span>.</span></span><span class="brand-note">un recetario para compartir</span></a>
+    <nav aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="recetas.html" aria-current="page">Recetas</a><a href="dedicatoria.html">Dedicatoria</a></nav>
+  </header>
+  <main id="contenido" class="section-wrap catalog-page">
+    <a class="back-link" href="index.html">← Volver al inicio</a>
+    <section class="page-intro" aria-labelledby="page-title">
+      <p class="eyebrow">EL RECETARIO / 01</p>
+      <h1 class="page-title" id="page-title">¿Qué cocinamos hoy?</h1>
+      <p class="page-lead">Busca por nombre o ingrediente, elige una categoría y abre la receta para cocinarla a tu ritmo.</p>
+    </section>
+
+    <section class="recipe-browser" aria-label="Buscar y filtrar recetas">
+      <label class="search-label" for="recipe-search">Buscar recetas o ingredientes</label>
+      <div class="search-row"><input id="recipe-search" type="search" placeholder="Ej. arroz, salmón, fideos…" autocomplete="off"><button class="clear-search" id="clear-search" type="button" hidden>Limpiar</button></div>
+      <div class="filter-bar" role="group" aria-label="Filtrar recetas por categoría">
+        <button type="button" data-filter="todas" aria-pressed="true">Todas</button>
+        <button type="button" data-filter="japonesa" aria-pressed="false">Cocina japonesa</button>
+        <button type="button" data-filter="dulce" aria-pressed="false">Algo dulce</button>
+      </div>
+    </section>
+
+    <div class="recipe-grid catalog-grid" id="recipe-grid">
+      <article class="recipe-card catalog-card" data-category="japonesa" data-search="onigiri salmón arroz japonés nori sal">
+        <a class="catalog-image photo-link" href="imagenes/onigiri.jpg" data-photo-viewer aria-label="Ampliar foto de onigiri"><img src="imagenes/onigiri.jpg" alt="Onigiri de arroz con una tira de alga nori" width="1920" height="1536" loading="lazy"><span class="image-label">JAPÓN / HECHO A MANO</span></a>
+        <div class="recipe-content"><p class="eyebrow">4 UNIDADES · 35 MINUTOS</p><h2>Onigiri de salmón</h2><p class="recipe-intro">Pequeños triángulos de arroz, suaves por fuera y con un relleno sabroso en el centro.</p><a class="button recipe-link" href="onigiri.html">Ver ingredientes y preparación →</a></div>
+      </article>
+      <article class="recipe-card catalog-card" data-category="japonesa" data-search="yakisoba fideos verduras zanahoria cebolla col salsa soya">
+        <div class="recipe-art yakisoba-art" aria-hidden="true"><span>🥢</span><small>ALGO CALENTITO</small></div>
+        <div class="recipe-content"><p class="eyebrow">2 PORCIONES · 25 MINUTOS</p><h2>Yakisoba de verduras</h2><p class="recipe-intro">Fideos salteados con verduras crujientes y una salsa sencilla, ideal para preparar entre dos.</p><a class="button recipe-link" href="yakisoba.html">Ver ingredientes y preparación →</a></div>
+      </article>
+      <article class="recipe-card catalog-card" data-category="dulce" data-search="dorayaki huevos azúcar miel harina polvo hornear frijol rojo chocolate tortitas">
+        <div class="recipe-art dorayaki-art" aria-hidden="true"><span>🥞</span><small>UN ANTOJO PARA DOS</small></div>
+        <div class="recipe-content"><p class="eyebrow">6 UNIDADES · 30 MINUTOS</p><h2>Dorayaki casero</h2><p class="recipe-intro">Tortitas esponjosas con pasta dulce de frijol rojo o crema de chocolate.</p><a class="button recipe-link" href="dorayaki.html">Ver ingredientes y preparación →</a></div>
+      </article>
+    </div>
+    <p class="filter-status" id="recipe-status" role="status" aria-live="polite">Mostrando 3 recetas.</p>
+    <p class="no-results" id="no-recipes" hidden>No encontramos recetas con esa búsqueda. Prueba con otro ingrediente.</p>
+  </main>
+  <footer class="site-footer"><a class="footer-brand" href="index.html">sarand<span>.</span></a><p>Un viaje de sabores para compartir.</p><p>Hecho con cariño ♡</p></footer>
+</body>
+</html>
