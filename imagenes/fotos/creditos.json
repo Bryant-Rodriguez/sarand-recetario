@@ -70,5 +70,23 @@
     "licenseUrl": "https://www.pexels.com/license/",
     "source": "https://www.pexels.com/photo/delicious-japanese-curry-rice-with-pickles-30700759/",
     "changes": "Versión para web."
+  },
+  {
+    "id": "mochi-fresa",
+    "title": "A Mochi With Strawberry",
+    "author": "Han Sen",
+    "license": "Licencia Pexels",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/a-mochi-with-strawberry-10676682/",
+    "changes": "Versión para web."
+  },
+  {
+    "id": "purin",
+    "title": "Delicious Caramel Flan with Spoon in Café",
+    "author": "Gu Ko",
+    "license": "Licencia Pexels",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/delicious-caramel-flan-with-spoon-in-cafe-31872297/",
+    "changes": "Versión para web."
   }
 ]
