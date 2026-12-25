@@ -57,10 +57,10 @@ const recipes = [
 const categories = { principales: 'Platos principales', bocados: 'Bocados y acompañamientos', postres: 'Postres' };
 const escape = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const photoCredits = JSON.parse(fs.readFileSync(path.join(root, 'imagenes/fotos/creditos.json'), 'utf8'));
-const image = (id) => `imagenes/fotos/${id}.jpg`;
+const image = (id) => `imagenes/fotos/${id}.jpg?v=${version}`;
 const credit = (id) => photoCredits.find(photo => photo.id === id);
 const total = (r) => r.prep + r.cook + r.rest;
-const version = 'recetas-20261224f';
+const version = 'recetas-20261224g';
 const nav = (active = '') => `<header class="site-header">${active === 'inicio' ? '<span class="brand">' : '<a class="brand" href="index.html" aria-label="Sarand, inicio">'}<span class="brand-name">sarand<span>.</span></span><span class="brand-note">un recetario para compartir</span>${active === 'inicio' ? '</span>' : '</a>'}<nav aria-label="Navegación principal">${active === 'recetas' ? '<span class="nav-current" aria-current="page">Recetas</span>' : '<a href="recetas.html">Recetas</a>'}${active === 'dedicatoria' ? '<span class="nav-current" aria-current="page">Dedicatoria</span>' : '<a href="dedicatoria.html">Dedicatoria</a>'}</nav></header>`;
 const footer = '<footer class="site-footer"><span class="footer-brand">sarand<span>.</span></span><p>Un viaje de sabores para compartir.</p><a class="photo-credits-link" href="creditos-fotografias.html">Créditos de fotografías</a></footer>';
 const documentPage = (title, description, body, active = '') => `<!doctype html>
