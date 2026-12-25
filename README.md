@@ -9,11 +9,11 @@ Recetario digital para cocinar juntos y compartir alrededor de la mesa.
 - `dedicatoria.html`: mensaje del regalo.
 - Una página por receta para onigiri, yakisoba, dorayaki, pollo teriyaki, yakimeshi, tamagoyaki y sunomono.
 
-Cada receta incluye cantidades, tiempos de preparación y cocción, consejos, una fuente de referencia y un modo de cocina que muestra un paso a la vez. Las ilustraciones son originales de Sarand. La fotografía de onigiri y la portada se pueden ampliar. El diseño se adapta a escritorio, tableta y celular, y respeta la preferencia de movimiento reducido del sistema.
+Cada receta incluye cantidades, tiempos, consejos, una fuente de referencia y un modo de cocina paso a paso. Las fotografías de Wikimedia Commons se pueden ampliar. Sus fuentes y licencias figuran en `creditos-fotografias.html`. El diseño se adapta a escritorio, tableta y celular.
 
 ## Editar recetas
 
-Los datos y las ilustraciones se generan desde `herramientas/generar-recetas.cjs`. Edita la lista `recipes` y ejecuta `node herramientas/generar-recetas.cjs` desde esta carpeta. El comando actualiza las fichas, el catálogo y las ilustraciones SVG. La portada y la dedicatoria conservan su contenido.
+Los datos se generan desde `herramientas/generar-recetas.cjs`. Edita la lista `recipes` y ejecuta `node herramientas/generar-recetas.cjs` desde esta carpeta. Las fotografías y sus créditos se guardan en `imagenes/fotos`. El script `herramientas/descargar-fotos.ps1` permite descargarlas de nuevo desde Wikimedia Commons.
 
 ## Tecnologías
 

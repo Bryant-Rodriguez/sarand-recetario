@@ -1,0 +1,65 @@
+[
+  {
+    "source": "https://commons.wikimedia.org/wiki/File:Onigiri_001.jpg",
+    "changes": "Versión para web desde Wikimedia Commons.",
+    "id": "onigiri",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "license": "CC0",
+    "title": "Onigiri 001.jpg",
+    "author": "Ocdp"
+  },
+  {
+    "source": "https://commons.wikimedia.org/wiki/File:Yakisoba-Japanese-food.jpg",
+    "changes": "Versión para web desde Wikimedia Commons.",
+    "id": "yakisoba",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "license": "CC0",
+    "title": "Yakisoba-Japanese-food.jpg",
+    "author": "Boonlert Aroonpiboon"
+  },
+  {
+    "source": "https://commons.wikimedia.org/wiki/File:Dorayaki_004.jpg",
+    "changes": "Versión para web desde Wikimedia Commons.",
+    "id": "dorayaki",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "license": "CC0",
+    "title": "Dorayaki 004.jpg",
+    "author": "Ocdp"
+  },
+  {
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_teriyaki_bento_box_-_Massachusetts.jpg",
+    "changes": "Versión para web desde Wikimedia Commons.",
+    "id": "teriyaki",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "license": "CC0",
+    "title": "Chicken teriyaki bento box - Massachusetts.jpg",
+    "author": "Daderot"
+  },
+  {
+    "source": "https://commons.wikimedia.org/wiki/File:Fried_rice_of_Hidakaya.jpg",
+    "changes": "Versión para web desde Wikimedia Commons.",
+    "id": "yakimeshi",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "license": "CC0",
+    "title": "Fried rice of Hidakaya.jpg",
+    "author": "毒島みるく"
+  },
+  {
+    "source": "https://commons.wikimedia.org/wiki/File:Tamagoyaki_(2768019884).jpg",
+    "changes": "Versión para web.",
+    "id": "tamagoyaki",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "license": "CC BY 2.0",
+    "title": "Tamagoyaki (2768019884).jpg",
+    "author": "I Love Egg"
+  },
+  {
+    "source": "https://commons.wikimedia.org/wiki/File:Seaweed_Cucumber_Sunomono_(4573838722).jpg",
+    "changes": "Versión para web.",
+    "id": "sunomono",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "license": "CC BY 2.0",
+    "title": "Seaweed Cucumber Sunomono (4573838722).jpg",
+    "author": "Vegan Feast Catering"
+  }
+]

@@ -56,18 +56,25 @@ const recipes = [
 
 const categories = { principales: 'Platos principales', bocados: 'Bocados y acompañamientos', postres: 'Postres' };
 const escape = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const image = (id) => id === 'onigiri' ? 'imagenes/onigiri.jpg' : `imagenes/${id}.svg`;
+const photoCredits = JSON.parse(fs.readFileSync(path.join(root, 'imagenes/fotos/creditos.json'), 'utf8'));
+const image = (id) => `imagenes/fotos/${id}.jpg`;
+const credit = (id) => photoCredits.find(photo => photo.id === id);
 const total = (r) => r.prep + r.cook + r.rest;
-const version = 'recetas-20261224e';
+const version = 'recetas-20261224f';
 const nav = (active = '') => `<header class="site-header">${active === 'inicio' ? '<span class="brand">' : '<a class="brand" href="index.html" aria-label="Sarand, inicio">'}<span class="brand-name">sarand<span>.</span></span><span class="brand-note">un recetario para compartir</span>${active === 'inicio' ? '</span>' : '</a>'}<nav aria-label="Navegación principal">${active === 'recetas' ? '<span class="nav-current" aria-current="page">Recetas</span>' : '<a href="recetas.html">Recetas</a>'}${active === 'dedicatoria' ? '<span class="nav-current" aria-current="page">Dedicatoria</span>' : '<a href="dedicatoria.html">Dedicatoria</a>'}</nav></header>`;
-const footer = '<footer class="site-footer"><span class="footer-brand">sarand<span>.</span></span><p>Un viaje de sabores para compartir.</p><p>Hecho con cariño ♡</p></footer>';
+const footer = '<footer class="site-footer"><span class="footer-brand">sarand<span>.</span></span><p>Un viaje de sabores para compartir.</p><a class="photo-credits-link" href="creditos-fotografias.html">Créditos de fotografías</a></footer>';
 const documentPage = (title, description, body, active = '') => `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf1e4"><meta name="description" content="${escape(description)}"><title>${escape(title)} | Sarand</title><link rel="stylesheet" href="css/estilos.css?v=${version}"><script src="js/principal.js?v=${version}" defer></script></head>
 <body><a class="skip-link" href="#contenido">Saltar al contenido</a>${nav(active)}${body}${footer}</body></html>\n`;
-const illustration = (r, className = '') => `<img class="food-image ${className}" src="${image(r.id)}" alt="${r.id === 'onigiri' ? 'Onigiri de arroz con nori' : `Ilustración de ${escape(r.name)}`}" width="720" height="480" loading="lazy">`;
+const illustration = (r, className = '') => `<img class="food-image ${className}" src="${image(r.id)}" alt="Fotografía de ${escape(r.name)}" loading="lazy">`;
+const photoCredit = (r) => {
+  const p = credit(r.id);
+  if (p.license === 'CC0') return 'Imagen referencial.';
+  return `Foto de <a href="${p.source}">${escape(p.author)}</a> · <a href="${p.licenseUrl}">${p.license}</a>. Versión reducida para web.`;
+};
 const cooking = (r) => `<section class="steps-section"><div class="section-heading"><div><p class="eyebrow">A TU RITMO</p><h2>Preparación</h2></div><button class="button" type="button" data-start-cooking>Empezar modo cocina</button></div><ol class="recipe-steps">${r.steps.map(s => `<li>${escape(s)}</li>`).join('')}</ol><section class="cooking-mode panel" hidden aria-label="Modo de cocina"><div class="cooking-top"><p class="eyebrow">MODO DE COCINA</p><span class="cooking-count" data-cooking-count></span></div><progress max="${r.steps.length}" value="1" data-cooking-progress aria-label="Progreso de la receta"></progress><p class="cooking-step" data-cooking-step aria-live="polite"></p><div class="cooking-controls"><button type="button" class="button button-secondary" data-cooking-prev>← Anterior</button><button type="button" class="button" data-cooking-next>Siguiente →</button></div><button type="button" class="text-link cooking-exit" data-cooking-exit>Salir del modo cocina</button></section></section>`;
 for (const r of recipes) {
-  const visual = r.id === 'onigiri' ? `<figure class="detail-photo"><a class="photo-link" href="${image(r.id)}" data-photo-viewer aria-label="Ampliar foto de onigiri">${illustration(r)}</a><figcaption>Onigiri para compartir.</figcaption></figure>` : `<figure class="detail-photo">${illustration(r)}<figcaption>Ilustración de Sarand.</figcaption></figure>`;
+  const visual = `<figure class="detail-photo"><a class="photo-link" href="${image(r.id)}" data-photo-viewer aria-label="Ampliar foto de ${escape(r.name)}">${illustration(r)}</a><figcaption>${photoCredit(r)}</figcaption></figure>`;
   const body = `<main id="contenido" class="section-wrap detail-page"><header class="detail-heading"><p class="eyebrow">${categories[r.category].toUpperCase()}</p><h1 class="page-title">${escape(r.name)}</h1><p class="page-lead">${escape(r.description)}</p><div class="recipe-meta"><span>${r.yield}</span><span>${total(r)} min en total</span><span>Fácil</span></div></header><div class="detail-layout">${visual}<section class="ingredients panel"><p class="eyebrow">ANTES DE EMPEZAR</p><h2>Ingredientes</h2><ul>${r.ingredients.map(s => `<li>${escape(s)}</li>`).join('')}</ul><p class="tip"><strong>Consejo.</strong> ${escape(r.tip)}</p></section></div><div class="time-breakdown"><span>Preparación ${r.prep} min</span><span>Cocción ${r.cook} min</span>${r.rest ? `<span>Reposo ${r.rest} min</span>` : ''}</div>${cooking(r)}<p class="recipe-source">Adaptación casera basada en <a href="${r.source}" target="_blank" rel="noopener noreferrer">${r.source.includes('recipetineats') ? 'RecipeTin Japan' : 'Just One Cookbook'} ↗</a></p></main>`;
   fs.writeFileSync(path.join(root, `${r.id}.html`), documentPage(r.name, r.description, body));
 }
@@ -138,15 +145,17 @@ for (const r of recipes.filter(r => r.id !== 'onigiri')) {
 <ellipse cx="364" cy="257" rx="225" ry="161" fill="#715941" opacity=".22"/><ellipse cx="360" cy="238" rx="225" ry="161" fill="url(#plate)" stroke="#25334a" stroke-width="5"/><ellipse cx="360" cy="238" rx="207" ry="146" fill="none" stroke="#bfab88" stroke-width="2"/><ellipse cx="360" cy="238" rx="181" ry="126" fill="#f6ebd6" stroke="#bca889" stroke-width="2"/>
 ${food(r.id)}<path d="M562 70 l83 124 M573 65 l84 124" stroke="#813b2e" stroke-width="6" stroke-linecap="round"/><path d="M562 70 l83 124 M573 65 l84 124" stroke="#b95b36" stroke-width="2" stroke-linecap="round"/>
 </svg>`;
-  fs.writeFileSync(path.join(root, image(r.id)), svg);
+  fs.writeFileSync(path.join(root, 'imagenes', `${r.id}.svg`), svg);
 }
+const creditPage = `<main id="contenido" class="section-wrap credits-page"><section class="page-intro"><p class="eyebrow">SARAND / FOTOGRAFÍAS</p><h1 class="page-title">Créditos de fotografías</h1><p class="page-lead">Las fotos ilustran los platos y pueden presentar ingredientes distintos de las versiones de Sarand. Se han reducido para la web y se recortan visualmente según la pantalla.</p></section><ul class="credits-list">${recipes.map(r => { const p=credit(r.id); return `<li><strong>${escape(r.name)}</strong> · ${escape(p.author)} · <a href="${p.source}">Archivo original</a> · <a href="${p.licenseUrl}">${p.license}</a></li>`; }).join('')}</ul></main>`;
+fs.writeFileSync(path.join(root, 'creditos-fotografias.html'), documentPage('Créditos de fotografías', 'Autores y licencias de las fotografías de Sarand.', creditPage).replace('<a class="photo-credits-link" href="creditos-fotografias.html">Créditos de fotografías</a>', ''));
 // Conserva la portada y actualiza las tarjetas destacadas.
 const indexPath = path.join(root, 'index.html');
 let home = fs.readFileSync(indexPath, 'utf8').replace(/(?:multi-20261224[a-z]|recetas-20261224[a-z])/g, version);
 const featured = recipes.slice(0, 3).map(r => `<a class="home-card" href="${r.id}.html">${illustration(r)}<span class="card-number">${categories[r.category].toUpperCase()}</span><h3>${escape(r.name)}</h3><p>${escape(r.description)}</p><span class="card-arrow">Ver receta →</span></a>`).join('');
-home = home.replace(/<div class="home-cards">[\s\S]*?<\/div>/, `<div class="home-cards">${featured}</div>`);
+home = home.replace(/<div class="home-cards">[\s\S]*?<\/div>/, `<div class="home-cards">${featured}</div>`).replace(/<footer class="site-footer">[\s\S]*?<\/footer>/, footer);
 fs.writeFileSync(indexPath, home);
 for (const file of ['dedicatoria.html']) {
   const p = path.join(root, file);
-  fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/multi-20261224[a-z]/g, version));
+  fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/(?:multi|recetas)-20261224[a-z]/g, version).replace(/<footer class="site-footer">[\s\S]*?<\/footer>/, footer));
 }
