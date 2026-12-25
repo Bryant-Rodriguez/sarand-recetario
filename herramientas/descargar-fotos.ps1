@@ -3,6 +3,7 @@ $root = Split-Path -Parent $PSScriptRoot
 $folder = Join-Path $root 'imagenes/fotos'
 New-Item -ItemType Directory -Force -Path $folder | Out-Null
 $photos = @(
+  @{ id='curry-japones'; number='30700759'; title='Delicious Japanese Curry Rice with Pickles'; author='Change C.C'; slug='delicious-japanese-curry-rice-with-pickles-30700759' },
   @{ id='onigiri'; number='30874703'; title='Fresh Onigiri Rice Balls'; author='Airam Dato-on'; slug='fresh-onigiri-rice-balls-on-wooden-board-30874703' },
   @{ id='yakisoba'; number='19264289'; title='Yakisoba'; author='Kawe Rodrigues'; slug='a-bowl-with-the-yakisoba-dish-standing-on-pink-background-19264289' },
   @{ id='dorayaki'; number='31987439'; title='Cutting Dorayaki'; author='Gu Ko'; slug='a-close-up-of-cutting-dorayaki-japanese-sweet-31987439' },

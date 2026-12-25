@@ -61,5 +61,14 @@
     "license": "Licencia Pexels",
     "title": "Asian Cucumber Salad",
     "id": "sunomono"
+  },
+  {
+    "id": "curry-japones",
+    "title": "Delicious Japanese Curry Rice with Pickles",
+    "author": "Change C.C",
+    "license": "Licencia Pexels",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/delicious-japanese-curry-rice-with-pickles-30700759/",
+    "changes": "Versión para web."
   }
 ]
