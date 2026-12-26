@@ -1,4 +1,61 @@
 (() => {
+  const featured = document.querySelector('[data-featured-cards]');
+  const featuredTemplate = document.querySelector('#featured-recipes');
+  const featuredControls = document.querySelector('[data-featured-controls]');
+  if (featured && featuredTemplate && featuredControls) {
+    const cards = [...featuredTemplate.content.children];
+    const section = featured.closest('.home-collection');
+    const previous = featuredControls.querySelector('[data-featured-prev]');
+    const next = featuredControls.querySelector('[data-featured-next]');
+    const pause = featuredControls.querySelector('[data-featured-pause]');
+    const position = featuredControls.querySelector('[data-featured-position]');
+    const announcement = featuredControls.querySelector('[data-featured-announcement]');
+    const groupSize = 3;
+    const groups = Math.ceil(cards.length / groupSize);
+    if (section && groups > 1) {
+      let group = 0;
+      let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let visible = !('IntersectionObserver' in window);
+      let hovered = false;
+      let timeout = null;
+      const stop = () => { if (timeout !== null) clearTimeout(timeout); timeout = null; };
+      const schedule = () => {
+        stop();
+        if (paused || !visible || document.hidden || hovered || section.contains(document.activeElement)) return;
+        timeout = setTimeout(() => { show((group + 1) % groups, false); schedule(); }, 12000);
+      };
+      const show = (index, announce) => {
+        group = (index + groups) % groups;
+        const selection = Array.from({ length: groupSize }, (_, i) => cards[(group * groupSize + i) % cards.length].cloneNode(true));
+        featured.replaceChildren(...selection);
+        position.textContent = 'Grupo ' + (group + 1) + ' de ' + groups;
+        if (announce) announcement.textContent = position.textContent;
+      };
+      const updatePause = () => {
+        pause.textContent = paused ? 'Reanudar rotación' : 'Pausar rotación';
+        pause.setAttribute('aria-pressed', String(paused));
+      };
+      featuredControls.hidden = false;
+      position.textContent = 'Grupo 1 de ' + groups;
+      updatePause();
+      previous.addEventListener('click', () => { show(group - 1, true); schedule(); });
+      next.addEventListener('click', () => { show(group + 1, true); schedule(); });
+      pause.addEventListener('click', () => { paused = !paused; updatePause(); schedule(); });
+      section.addEventListener('mouseenter', () => { hovered = true; stop(); });
+      section.addEventListener('mouseleave', () => { hovered = false; schedule(); });
+      section.addEventListener('focusin', stop);
+      section.addEventListener('focusout', event => { if (!section.contains(event.relatedTarget)) schedule(); });
+      document.addEventListener('visibilitychange', schedule);
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          visible = entries[0].isIntersecting;
+          schedule();
+        });
+        observer.observe(section);
+      } else schedule();
+    }
+  }
+
   const normalize = (value) => value.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 
   const search = document.querySelector('#recipe-search');
