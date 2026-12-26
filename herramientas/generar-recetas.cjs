@@ -81,7 +81,7 @@ const photoCredits = JSON.parse(fs.readFileSync(path.join(root, 'imagenes/fotos/
 const image = (id) => `imagenes/fotos/${id}.jpg?v=${version}`;
 const credit = (id) => photoCredits.find(photo => photo.id === id);
 const total = (r) => r.prep + r.cook + r.rest;
-const version = 'recetas-20261224o';
+const version = 'recetas-20261224p';
 // Duraciones orientativas en segundos, asociadas a pasos concretos.
 const timers = {
   onigiri: { 0: ['Remojo opcional', 900], 1: ['Cocción del arroz', 900] },
@@ -187,7 +187,7 @@ fs.writeFileSync(path.join(root, 'creditos-fotografias.html'), documentPage('Cr�
 const indexPath = path.join(root, 'index.html');
 let home = fs.readFileSync(indexPath, 'utf8').replace(/(?:multi-20261224[a-z]|recetas-20261224[a-z])/g, version);
 const featuredCard = r => `<a class="home-card" href="${r.id}.html">${illustration(r)}<span class="card-number">${categories[r.category].toUpperCase()}</span><h3>${escape(r.name)}</h3><p>${escape(r.description)}</p><span class="card-arrow">Ver receta →</span></a>`;
-const featured = `<!-- featured-recipes:start --><div class="home-cards" data-featured-cards>${recipes.slice(0, 3).map(featuredCard).join('')}</div><template id="featured-recipes">${recipes.map(featuredCard).join('')}</template><div class="featured-controls" data-featured-controls hidden><button type="button" data-featured-prev>← Anteriores</button><span data-featured-position></span><button type="button" data-featured-next>Siguientes →</button><button type="button" data-featured-pause aria-pressed="false">Pausar rotación</button><span class="sr-only" data-featured-announcement aria-live="polite"></span></div><!-- featured-recipes:end -->`;
+const featured = `<!-- featured-recipes:start --><div class="home-cards" data-featured-cards>${recipes.slice(0, 3).map(featuredCard).join('')}</div><template id="featured-recipes">${recipes.map(featuredCard).join('')}</template><!-- featured-recipes:end -->`;
 const existingFeatured = /<!-- featured-recipes:start -->[\s\S]*?<!-- featured-recipes:end -->/;
 home = home.replace(existingFeatured.test(home) ? existingFeatured : /<div class="home-cards">[\s\S]*?<\/div>/, featured).replace(/<footer class="site-footer">[\s\S]*?<\/footer>/, footer);
 fs.writeFileSync(indexPath, home);

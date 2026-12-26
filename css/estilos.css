@@ -36,9 +36,3 @@
 .timer-display{font-size:clamp(2rem,6vw,3rem);font-weight:700;font-variant-numeric:tabular-nums;color:var(--red);line-height:1.25;margin:.4rem 0 .8rem}
 .timer-status:empty{display:none}
 @media(max-width:480px){.timer-controls .button{flex:1}.portion-controls,.cooking-timer{padding:12px}}
-
-.featured-controls{display:flex;align-items:center;justify-content:center;gap:.65rem;flex-wrap:wrap;margin:1.25rem 0 0}
-.featured-controls button{min-height:44px;padding:.45rem .85rem;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
-.featured-controls button:hover,.featured-controls button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
-.featured-controls [data-featured-position]{font-size:.88rem;color:#675e53}
-@media(max-width:480px){.featured-controls{gap:.45rem}.featured-controls button{padding:.45rem .65rem;font-size:.9rem}}
